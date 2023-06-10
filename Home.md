@@ -166,3 +166,11 @@ classDiagram
   Object <|-- ObjectA
   
 ```
+
+# メモ
+当たり判定はどうするか？
+> * Objectクラスを基底クラスとして、床や壁を表すクラスを作る。
+> * 攻撃やギミックなど、キャラクターとのあたり判定を考えるものはすべてObjectクラスを継承する。
+> * WorldクラスがすべてのObjectインスタンスを所持する。
+> * WorldクラスはObjectインスタンスのメソッドに、所持するCharacterControllerを引数で渡す。
+> * あとはObjectインスタンスがメソッド内で当たり判定を計算し、渡されたCharacterControllerを使ってCharacterに変化を与える。（地面への着地や攻撃のヒットなど）
