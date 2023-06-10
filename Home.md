@@ -6,9 +6,18 @@
 - [ ] 関数やクラスを用いて処理を共通化しているか？
 - [ ] コメントは適切に書かれているか？
 
-# UML図
+# UML図(API側)
 ```mermaid
 classDiagram
+  class Game {
+    +void ストーリーを進める()
+  }
+
+  class World {
+    +void キャラに戦わせる()
+    +void キャラに会話させる()
+  }
+
   class Controller {
     +virtual void 歩かせる()
     +virtual void ジャンプする()
@@ -44,10 +53,28 @@ classDiagram
     +virtual void 表示画像変更()
   }
 
+  class Talk {
+    +void 発言する()
+    +void 表情を変える()
+  }
+
+  class TalkController {
+    +void 発言させる()
+    +void 表情を変えさせる()
+  }
+
+  Game o-- World
+  Game o-- Character
+
+  World o-- Controller
+  World o-- TalkController
+
   Controller <|-- KeyboardController
   Action <|-- ActionA
   Character <|-- CharacterA
 
   Controller o-- Action
   Action o-- Character
+  TalkController o-- Talk
+  Talk o-- Character
 ```
