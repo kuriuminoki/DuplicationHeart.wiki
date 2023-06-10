@@ -99,6 +99,10 @@ classDiagram
 # UML図(UI側)
 ```mermaid
 classDiagram
+  class Game {
+    +void ストーリーを進める()
+  }
+
   class GameDrawer {
     +void ゲームを描画()
   }
@@ -149,6 +153,7 @@ classDiagram
 
   CharacterDrawer o-- Character
   GameDrawer o-- WorldDrawer
+  GameDrawer o-- Game
   WorldDrawer o-- CharacterDrawer
   WorldDrawer o-- ObjectDrawer
   WorldDrawer o-- World
