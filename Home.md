@@ -7,9 +7,47 @@
 - [ ] コメントは適切に書かれているか？
 
 # UML図
-graph TD
-    A[Christmas] -->|Get money| B(Go shopping)
-    B --> C{Let me think}
-    C -->|One| D[Laptop]
-    C -->|Two| E[iPhone]
-    C -->|Three| F[fa:fa-car Car]
+```mermaid
+classDiagram
+  class Controller {
+    +virtual void 歩かせる()
+    +virtual void ジャンプする()
+  }
+
+  class KeyboardController {
+    -Keyboard キーボード
+    +void 歩かせる()
+    +void ジャンプする()
+  }
+
+  class Action {
+    #int state
+    +virtual void 歩く()
+    +virtual void ジャンプ()
+  }
+
+  class ActionA {
+    -const int 重力加速度
+    +void 歩く()
+    +void ジャンプ()
+  }
+
+  class Character {
+    -int X座標
+    -int Y座標
+    -int 表示する画像
+    +virtual void 表示画像変更()
+  }
+
+  class CharacterA {
+    -int 画像1, 画像2, ・・・
+    +virtual void 表示画像変更()
+  }
+
+  Controller <|-- KeyboardController
+  Action <|-- ActionA
+  Character <|-- CharacterA
+
+  Controller o-- Action
+  Action o-- Character
+```
