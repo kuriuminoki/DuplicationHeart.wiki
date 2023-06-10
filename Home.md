@@ -151,6 +151,7 @@ classDiagram
     +virtual void 表示画像変更()
   }
 
+  Game o-- World
   CharacterDrawer o-- Character
   GameDrawer o-- WorldDrawer
   GameDrawer o-- Game
