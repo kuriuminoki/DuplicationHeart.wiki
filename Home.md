@@ -186,14 +186,15 @@ classDiagram
 ```
 
 # メモ
-当たり判定はどうするか？
+## 当たり判定はどうするか？
 > * Objectクラスを基底クラスとして、床や壁を表すクラスを作る。
 > * 攻撃やギミックなど、キャラクターとのあたり判定を考えるものはすべてObjectクラスを継承する。
 > * WorldクラスがすべてのObjectインスタンスを所持する。
 > * WorldクラスはObjectインスタンスのメソッドに、所持するCharacterControllerを引数で渡す。
 > * あとはObjectインスタンスがメソッド内で当たり判定を計算し、渡されたCharacterControllerを使ってCharacterに変化を与える。（地面への着地や攻撃のヒットなど）
 > * 一方で、攻撃を与える側のCharacterについては、WorldクラスがCharacterControllerのメソッドを使ってCharacterに攻撃をさせ、攻撃の当たり判定を表すObjectインスタンスを戻り値として受け取る。
-UI側はAPI側が使うインスタンスに更新を行えないようにする。
+
+## UI側はAPI側が使うインスタンスに更新を行えないようにする。
 > * 例えばUI側がControllerを使ってCharacterを操作できないようにする。
 > * 具体的には、UI側は基本的にControllerなどは所持せず、Domainだけを使うようにする。
 > * しかしどうしても必要な場合はconstで所持する。
