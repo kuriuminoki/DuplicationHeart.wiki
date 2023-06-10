@@ -174,3 +174,4 @@ classDiagram
 > * WorldクラスがすべてのObjectインスタンスを所持する。
 > * WorldクラスはObjectインスタンスのメソッドに、所持するCharacterControllerを引数で渡す。
 > * あとはObjectインスタンスがメソッド内で当たり判定を計算し、渡されたCharacterControllerを使ってCharacterに変化を与える。（地面への着地や攻撃のヒットなど）
+> * 一方で、攻撃を与える側のCharacterについては、WorldクラスがCharacterControllerのメソッドを使ってCharacterに攻撃をさせ、攻撃の当たり判定を表すObjectインスタンスを戻り値として受け取る。
