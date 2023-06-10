@@ -44,7 +44,10 @@ classDiagram
   class Character {
     -int X座標
     -int Y座標
-    -int 表示する画像
+    -int 表示する戦闘画像
+    -String セリフ
+    -int 今何文字目まで話したか
+    -int 表示する発言画像
     +virtual void 表示画像変更()
   }
 
@@ -63,18 +66,97 @@ classDiagram
     +void 表情を変えさせる()
   }
 
+  class Object {
+    int X1座標
+    int X2座標
+    int Y1座標
+    int Y2座標
+    + virtual void キャラとの当たり判定
+  }
+
+  class ObjectA {
+    +void キャラとの当たり判定
+  }
+
   Game o-- World
   Game o-- Character
 
   World o-- Controller
   World o-- TalkController
+  World o-- Object
 
   Controller <|-- KeyboardController
   Action <|-- ActionA
   Character <|-- CharacterA
+  Object <|-- ObjectA
 
   Controller o-- Action
   Action o-- Character
   TalkController o-- Talk
   Talk o-- Character
+```
+
+# UML図(UI側)
+```mermaid
+classDiagram
+  class GameDrawer {
+    +void ゲームを描画()
+  }
+
+  class WorldDrawer {
+    +void 世界を描画
+  }
+
+  class World {
+    +void キャラに戦わせる()
+    +void キャラに会話させる()
+  }
+
+  class CharacterDrawer {
+    +void キャラを描画
+  }
+
+  class Character {
+    -int X座標
+    -int Y座標
+    -int 表示する戦闘画像
+    -String セリフ
+    -int 今何文字目まで話したか
+    -int 表示する発言画像
+    +virtual void 表示画像変更()
+  }
+
+  class ObjectDrawer {
+    +void オブジェクトを描画
+  }
+
+  class Object {
+    int X1座標
+    int X2座標
+    int Y1座標
+    int Y2座標
+    + virtual void キャラとの当たり判定
+  }
+
+  class ObjectA {
+    +void キャラとの当たり判定
+  }
+
+  class CharacterA {
+    -int 画像1, 画像2, ・・・
+    +virtual void 表示画像変更()
+  }
+
+  CharacterDrawer o-- Character
+  GameDrawer o-- WorldDrawer
+  WorldDrawer o-- CharacterDrawer
+  WorldDrawer o-- ObjectDrawer
+  WorldDrawer o-- World
+  World o-- Character
+  World o-- Object
+  ObjectDrawer o-- Object
+
+  Character <|-- CharacterA
+  Object <|-- ObjectA
+  
 ```
