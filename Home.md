@@ -201,7 +201,7 @@ classDiagram
 > * 自分の記憶が間違っていなければ、constのインスタンスは、constが付与されたメソッドしか呼び出せないはず。C++の復習が必要。
 
 ## 毎フレームのキャラの動き
-1. 前処理（いったん宙に浮かせる、など）Action::init()
+1. 前処理（いったん宙に浮かせる、など）Controller::init()
 2. 当たり判定（地面についているか、など）Object::atari(Controller* controller)
 3. 操作（キーボードの入力、など）Controller::control()
 4. キャラを動かす（座標の移動、など）Controller::action()
