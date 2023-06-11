@@ -202,6 +202,6 @@ classDiagram
 
 ## 毎フレームのキャラの動き
 1. 前処理（いったん宙に浮かせる、など）Controller::init()
-2. 当たり判定（地面についているか、など）Object::atari(Controller* controller)
 3. 操作（キーボードの入力、など）Controller::control()
+2. 当たり判定（地面についているか、など）Object::atari(Controller* controller)
 4. キャラを動かす（座標の移動、など）Controller::action()
