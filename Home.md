@@ -56,25 +56,29 @@ classDiagram
 
   class Controller {
     +virtual void 歩かせる()
-    +virtual void ジャンプする()
+    +virtual void ジャンプさせる()
+    +virtual Object* 攻撃させる()
   }
 
   class KeyboardController {
     -Keyboard キーボード
     +void 歩かせる()
-    +void ジャンプする()
+    +void ジャンプさせる()
+    +Object* 攻撃させる()
   }
 
   class Action {
     #int state
     +virtual void 歩く()
-    +virtual void ジャンプ()
+    +virtual void ジャンプする()
+    +virtual Object* 攻撃する()
   }
 
   class ActionA {
     -const int 重力加速度
     +void 歩く()
     +void ジャンプ()
+    +Object* 攻撃する()
   }
 
   class Character {
